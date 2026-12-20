@@ -1,0 +1,17 @@
+[0] Config.pm:329> INFO - This is Biber 2.22
+[0] Config.pm:332> INFO - Logfile is 'project.blg'
+[137] biber-MSWIN64:342> INFO - === 
+[189] Biber.pm:421> INFO - Reading 'project.bcf'
+[318] Biber.pm:1002> INFO - Found 6 citekeys in bib section 0
+[337] Biber.pm:4487> INFO - Processing section 0
+[347] Biber.pm:4680> INFO - Looking for bibtex file 'bib.bib' for section 0
+[402] bibtex.pm:1713> INFO - LaTeX decoding ...
+[424] bibtex.pm:1519> INFO - Found BibTeX data source 'bib.bib'
+[479] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[479] UCollate.pm:68> INFO - Overriding locale 'en-US' defaults 'variable = shifted' with 'variable = non-ignorable'
+[479] Biber.pm:4307> INFO - Sorting list 'nyt/global//global/global/global' of type 'entry' with template 'nyt' and locale 'en-US'
+[479] Biber.pm:4313> INFO - No sort tailoring available for locale 'en-US'
+[484] bbl.pm:676> INFO - Writing 'project.bbl' with encoding 'UTF-8'
+[488] bbl.pm:779> INFO - Output to project.bbl
+[488] Biber.pm:132> WARN - I didn't find a database entry for 'Klein2000' (section 0)
+[488] Biber.pm:134> INFO - WARNINGS: 1

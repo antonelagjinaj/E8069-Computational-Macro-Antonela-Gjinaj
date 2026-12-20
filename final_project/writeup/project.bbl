@@ -1,0 +1,211 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{nyt/global//global/global/global}
+    \entry{Aiyagari1994}{article}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=117116c90a98fcd0aa5ba0a075f068f0}{%
+           family={Aiyagari},
+           familyi={A\bibinitperiod},
+           given={S.\bibnamedelimi Rao},
+           giveni={S\bibinitperiod\bibinitdelim R\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{117116c90a98fcd0aa5ba0a075f068f0}
+      \strng{fullhash}{117116c90a98fcd0aa5ba0a075f068f0}
+      \strng{fullhashraw}{117116c90a98fcd0aa5ba0a075f068f0}
+      \strng{bibnamehash}{117116c90a98fcd0aa5ba0a075f068f0}
+      \strng{authorbibnamehash}{117116c90a98fcd0aa5ba0a075f068f0}
+      \strng{authornamehash}{117116c90a98fcd0aa5ba0a075f068f0}
+      \strng{authorfullhash}{117116c90a98fcd0aa5ba0a075f068f0}
+      \strng{authorfullhashraw}{117116c90a98fcd0aa5ba0a075f068f0}
+      \field{sortinit}{A}
+      \field{sortinithash}{2f401846e2029bad6b3ecc16d50031e2}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{The Quarterly Journal of Economics}
+      \field{number}{3}
+      \field{title}{Uninsured Idiosyncratic Risk and Aggregate Saving}
+      \field{volume}{109}
+      \field{year}{1994}
+      \field{pages}{659\bibrangedash 684}
+      \range{pages}{26}
+      \verb{doi}
+      \verb 10.2307/2118417
+      \endverb
+    \endentry
+    \entry{AuclertEtAl2021SSJ}{article}{}{}
+      \name{author}{4}{}{%
+        {{un=0,uniquepart=base,hash=52c07b78ce7e0bfdba9341beafffd474}{%
+           family={Auclert},
+           familyi={A\bibinitperiod},
+           given={Adrien},
+           giveni={A\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=5c8d55dc1d04147235c9de16b5ecf4d8}{%
+           family={Bardóczy},
+           familyi={B\bibinitperiod},
+           given={Bence},
+           giveni={B\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=0b5bd60d6d36d97b1c2ba6e818dc50f2}{%
+           family={Rognlie},
+           familyi={R\bibinitperiod},
+           given={Matthew},
+           giveni={M\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=2bac3e878d05c64f06caf2c0bb51019b}{%
+           family={Straub},
+           familyi={S\bibinitperiod},
+           given={Ludwig},
+           giveni={L\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{8fb614c5cc4681915fb76319e66b392b}
+      \strng{fullhash}{f4639a88bc80bdbf8c392f8b7594dde5}
+      \strng{fullhashraw}{f4639a88bc80bdbf8c392f8b7594dde5}
+      \strng{bibnamehash}{8fb614c5cc4681915fb76319e66b392b}
+      \strng{authorbibnamehash}{8fb614c5cc4681915fb76319e66b392b}
+      \strng{authornamehash}{8fb614c5cc4681915fb76319e66b392b}
+      \strng{authorfullhash}{f4639a88bc80bdbf8c392f8b7594dde5}
+      \strng{authorfullhashraw}{f4639a88bc80bdbf8c392f8b7594dde5}
+      \field{sortinit}{A}
+      \field{sortinithash}{2f401846e2029bad6b3ecc16d50031e2}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Econometrica}
+      \field{number}{5}
+      \field{title}{Using the Sequence-Space Jacobian to Solve and Estimate Heterogeneous-Agent Models}
+      \field{volume}{89}
+      \field{year}{2021}
+      \field{pages}{2375\bibrangedash 2408}
+      \range{pages}{34}
+      \verb{doi}
+      \verb 10.3982/ECTA17434
+      \endverb
+    \endentry
+    \entry{GabaixKoijen2021}{report}{}{}
+      \name{author}{2}{}{%
+        {{un=0,uniquepart=base,hash=b53634e8226ff6b3b6e290047a5cb42c}{%
+           family={Gabaix},
+           familyi={G\bibinitperiod},
+           given={Xavier},
+           giveni={X\bibinitperiod},
+           givenun=0}}%
+        {{un=0,uniquepart=base,hash=3c2b01533aefdb72bafec7c05d533351}{%
+           family={Koijen},
+           familyi={K\bibinitperiod},
+           given={Ralph\bibnamedelimb S.\bibnamedelimi J.},
+           giveni={R\bibinitperiod\bibinitdelim S\bibinitperiod\bibinitdelim J\bibinitperiod},
+           givenun=0}}%
+      }
+      \list{institution}{1}{%
+        {National Bureau of Economic Research}%
+      }
+      \strng{namehash}{04d28ccd054a63004f6d3de7efa5854a}
+      \strng{fullhash}{04d28ccd054a63004f6d3de7efa5854a}
+      \strng{fullhashraw}{04d28ccd054a63004f6d3de7efa5854a}
+      \strng{bibnamehash}{04d28ccd054a63004f6d3de7efa5854a}
+      \strng{authorbibnamehash}{04d28ccd054a63004f6d3de7efa5854a}
+      \strng{authornamehash}{04d28ccd054a63004f6d3de7efa5854a}
+      \strng{authorfullhash}{04d28ccd054a63004f6d3de7efa5854a}
+      \strng{authorfullhashraw}{04d28ccd054a63004f6d3de7efa5854a}
+      \field{sortinit}{G}
+      \field{sortinithash}{32d67eca0634bf53703493fb1090a2e8}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Revision dated December 23, 2023}
+      \field{number}{28967}
+      \field{title}{In Search of the Origins of Financial Fluctuations: The Inelastic Markets Hypothesis}
+      \field{type}{Working Paper}
+      \field{year}{2021}
+      \verb{doi}
+      \verb 10.3386/w28967
+      \endverb
+    \endentry
+    \entry{Stohler2026Session6}{unpublished}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=6e314dddda017d3dfbe5a33659f5d672}{%
+           family={Stohler},
+           familyi={S\bibinitperiod},
+           given={Fabio},
+           giveni={F\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{6e314dddda017d3dfbe5a33659f5d672}
+      \strng{fullhash}{6e314dddda017d3dfbe5a33659f5d672}
+      \strng{fullhashraw}{6e314dddda017d3dfbe5a33659f5d672}
+      \strng{bibnamehash}{6e314dddda017d3dfbe5a33659f5d672}
+      \strng{authorbibnamehash}{6e314dddda017d3dfbe5a33659f5d672}
+      \strng{authornamehash}{6e314dddda017d3dfbe5a33659f5d672}
+      \strng{authorfullhash}{6e314dddda017d3dfbe5a33659f5d672}
+      \strng{authorfullhashraw}{6e314dddda017d3dfbe5a33659f5d672}
+      \field{sortinit}{S}
+      \field{sortinithash}{b164b07b29984b41daf1e85279fbc5ab}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{note}{Lecture slides, University of Mannheim, October 14, 2026}
+      \field{title}{Computational Macro, Session 6: From One Household to Many}
+      \field{year}{2026}
+    \endentry
+    \entry{Young2010}{article}{}{}
+      \name{author}{1}{}{%
+        {{un=0,uniquepart=base,hash=b9763d65a5f4c09d91d835b96b2e9569}{%
+           family={Young},
+           familyi={Y\bibinitperiod},
+           given={Eric\bibnamedelima R.},
+           giveni={E\bibinitperiod\bibinitdelim R\bibinitperiod},
+           givenun=0}}%
+      }
+      \strng{namehash}{b9763d65a5f4c09d91d835b96b2e9569}
+      \strng{fullhash}{b9763d65a5f4c09d91d835b96b2e9569}
+      \strng{fullhashraw}{b9763d65a5f4c09d91d835b96b2e9569}
+      \strng{bibnamehash}{b9763d65a5f4c09d91d835b96b2e9569}
+      \strng{authorbibnamehash}{b9763d65a5f4c09d91d835b96b2e9569}
+      \strng{authornamehash}{b9763d65a5f4c09d91d835b96b2e9569}
+      \strng{authorfullhash}{b9763d65a5f4c09d91d835b96b2e9569}
+      \strng{authorfullhashraw}{b9763d65a5f4c09d91d835b96b2e9569}
+      \field{sortinit}{Y}
+      \field{sortinithash}{fd67ad5a9ef0f7456bdd9aab10fe1495}
+      \field{extradatescope}{labelyear}
+      \field{labeldatesource}{}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Journal of Economic Dynamics and Control}
+      \field{number}{1}
+      \field{title}{Solving the Incomplete Markets Model with Aggregate Uncertainty Using the Krusell--Smith Algorithm and Non-Stochastic Simulations}
+      \field{volume}{34}
+      \field{year}{2010}
+      \field{pages}{36\bibrangedash 41}
+      \range{pages}{6}
+    \endentry
+  \enddatalist
+  \missing{Klein2000}
+\endrefsection
+\endinput
+

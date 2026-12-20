@@ -1,65 +1,145 @@
-% The write-up: five to eight pages, four parts. Compile from this folder with pdflatex after `julia --project=. run_all.jl`
-% has written output/. Every figure and every number comes from output/, nothing is retyped.
-\documentclass[11pt,a4paper]{article}
-
+\documentclass[a4paper,article]{article}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage[a4paper,margin=2.5cm]{geometry}
-\usepackage{amsmath,amssymb}
-\usepackage{booktabs}
+\usepackage[english]{babel}
+\usepackage{amsmath}
+\usepackage{geometry}
 \usepackage{graphicx}
-\usepackage[colorlinks=true,linkcolor=black,urlcolor=blue,citecolor=black]{hyperref}
+\usepackage{pifont}	
+\usepackage{float}
+\usepackage{caption}
+\usepackage[table,xcdraw]{xcolor}
+\usepackage{multirow}
+\usepackage{setspace}
+\usepackage{fullpage}	
+\usepackage[bottom]{footmisc}	 
+\usepackage[normalem]{ulem}
+\usepackage{wrapfig}
+\usepackage{caption}
 
-\input{../output/tables/numbers.tex}   % the macros \rstar, \Kstar, \Kcm, \Kgain, \bisectionsteps, written by run_all.jl
+%==================COSE AGGIUNTE===========
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{nicematrix}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{colortbl}
 
-\title{Project title: what the project does, in one line}
-\author{Your name}
-\date{Computational Macro, University of Mannheim, HWS 2026}
+% Colors for the impact matrix
+\definecolor{IGgreen}{RGB}{210,240,215}
+\definecolor{Otheryellow}{RGB}{255,245,190}
+
+% Colors for the structural shocks
+\definecolor{IGpink}{RGB}{200,0,100}
+\definecolor{Otherblue}{RGB}{0,130,190}
+%============================================
+
+\usepackage{microtype}
+\usepackage{amssymb}
+\usepackage{amsfonts}
+\usepackage{mathrsfs}
+\usepackage{mathabx}
+\usepackage{braket}
+\usepackage{amsthm}
+\usepackage{proof}
+\usepackage{booktabs}
+\usepackage[english]{varioref}
+\usepackage{bm}
+\usepackage{mathtools}
+\usepackage{diffcoeff}
+\usepackage{cancel}
+\setlength{\parindent}{0cm}
+%\renewcommand{\thesubsection}{\thesection.\alph{subsection}}
+%\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\usepackage{pdfpages}
+\usepackage{booktabs}
+
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+
+\usepackage{subcaption}
+\usepackage{comment}
+
+% Bibliography
+\usepackage[
+    backend=biber,
+    style=authoryear,
+    sorting=nyt,
+    maxcitenames=2
+]{biblatex}
+
+\addbibresource{bib.bib}
+%\DeclareDelimFormat{nameyeardelim}{\addcomma\space}
+% Hyperlinks
+\usepackage[
+    colorlinks=true,
+    citecolor=blue,
+    linkcolor=blue,
+    urlcolor=blue
+]{hyperref}
+
+% Fully blue citations
+\newcommand{\bluecite}[1]{\textcolor{blue}{\textcite{#1}}}
+\newcommand{\blueparencite}[1]{\textcolor{blue}{\parencite{#1}}}
+
+\DeclareDelimFormat{nameyeardelim}{\addcomma\space}
+\geometry{a4paper,top=2.5cm,bottom=2cm,left=2cm,right=2cm}
+
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\interno}{Int}
+\DeclareMathOperator{\esterno}{Est}
+\DeclareMathOperator{\rot}{rot}
+\DeclareMathOperator{\res}{Res}
+
+\DeclareMathOperator{\e}{e}
+
+\theoremstyle{remark}
+\newtheorem{notazione}{Notazione}
+
+\theoremstyle{remark}
+\newtheorem{osservazione}{Osservazione}
+
+\theoremstyle{definition}
+\newtheorem{definizione}{Definizione}
+
+\theoremstyle{remark}
+\newtheorem{esempio}{Esempio}
+
+\theoremstyle{plain}
+\newtheorem{teorema}{Teorema}
+
+\theoremstyle{plain}
+\newtheorem{corollario}{Corollario}
+
+\theoremstyle{plain}
+\newtheorem{proprieta}{Proprietà}
+
+\theoremstyle{plain}
+\newtheorem{proposizione}{Proposizione}
+
+\input{../output/tables/numbers.tex}
+
+\title{\textbf{Inelastic Asset Demand and Household Heterogeneity}}
+\author{Antonela Gjinaj}
+\date{}
 
 \begin{document}
 \maketitle
 
-\section{The model}
+\input{Introduction.tex}
 
-The problem, the state, the Bellman equation, the parameters and where they come from. The template solves the
-Aiyagari (1994) economy of session 6: households with CRRA utility ($\gamma = 2$, $\beta = 0.96$) face
-idiosyncratic income risk on a Rouwenhorst chain with seven states ($\rho = 0.9$, $\sigma_\varepsilon = 0.2$) and
-a borrowing limit $a \geq 0$; a firm with $Y = K^\alpha L^{1 - \alpha}$ ($\alpha = 0.36$, $\delta = 0.08$) rents
-their savings as capital.
-\begin{equation}
-    v(a, z) = \max_{a' \geq 0} \; u\bigl(w z + (1 + r) a - a'\bigr) + \beta \, \mathbb{E}\bigl[v(a', z') \mid z\bigr].
-\end{equation}
+\input{model_v2.tex}
 
-\section{The method}
+\input{Methodology_v2.tex}
 
-Which of the methods of the course you use and why this one, grids, tolerances, and the accuracy check you ran.
-The template uses the endogenous grid method on $200$ quadratically spaced asset grid points, Young's method
-for the stationary distribution, and bisection on the interest rate; the inner tolerances ($10^{-8}$ on the
-policy, $10^{-12}$ on the distribution) sit below the outer one ($10^{-6}$ on $r$). The accuracy check is the
-Monte Carlo simulation of Table~\ref{tab:equilibrium}: its mean lies within two standard errors of Young's.
+\input{Results.tex}
 
-\section{Results}
+\input{Conclusions.tex}
 
-The figures and tables from \texttt{output/}, and what they say. The equilibrium interest rate is
-$r^* = \rstar$~percent after \bisectionsteps{} bisection steps, the capital stock $K^* = \Kstar$ against
-$\Kcm$ under complete markets: precautionary saving raises capital by \Kgain~percent.
-
-\begin{table}[h]
-    \centering
-    \caption{The stationary equilibrium of the baseline economy}
-    \label{tab:equilibrium}
-    \input{../output/tables/equilibrium.tex}
-\end{table}
-
-\begin{figure}[h]
-    \centering
-    \includegraphics[width=\textwidth]{../output/figures/wealth.pdf}
-    \caption{The wealth distribution at $r^*$ (left) and its Lorenz curve (right).}
-    \label{fig:wealth}
-\end{figure}
-
-\section{What next}
-
-What the extension cannot answer yet, and what it would take, in a few sentences.
+\newpage
+\printbibliography[title={References}]
 
 \end{document}

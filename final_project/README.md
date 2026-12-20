@@ -1,112 +1,135 @@
-# Project title
+# Inelastic Asset Demand and Household Heterogeneity
 
-*Computational Macro (HWS 2026), University of Mannheim. Final project of: your name.*
+**Author: Antonela Gjinaj**
+**Course: Computational Macro, HWS 2026** 
+**University of Mannheim**
 
-**What this project does.** One paragraph: the model, the extension, the main result. The template solves the
-Aiyagari (1994) economy of session 6 with the methods of the course (endogenous grid method, Young's method,
-bisection on the interest rate) and reports the stationary equilibrium, the wealth distribution, and a Monte
-Carlo check with its standard error across seeds. Replace this paragraph and the code in `src/` with your own
-project and keep the structure.
+## Project overview
 
-## Set up, once
+This project extends the standard Aiyagari (1994) incomplete-markets
+model by introducing a financial intermediary that invests in physical
+capital and government bonds subject to a portfolio mandate.
 
-Unzip the template into your course repository, so that the folder `final_project/` sits next to your problem
-sets. Then, in a terminal in the repository (in VS Code: Terminal, New Terminal):
+The objective is to investigate how the elasticity of asset demand
+affects the transmission of aggregate productivity and portfolio
+mandate shocks, both at the aggregate level and across households
+with different levels of wealth.
 
-```
-julia final_project/setup_project.jl
-```
+The stationary equilibrium is computed using the Endogenous Grid
+Method (EGM), Young's method and bisection. Aggregate dynamics are
+solved using Reiter's method and Klein's generalised Schur decomposition.
 
-It moves the repository-wide settings to the root of the repository (the pre-commit hooks, the JuliaFormatter
-settings, the VS Code settings, the check on GitHub), installs and precompiles the packages of `Manifest.toml`
-(a few minutes, once), installs JuliaFormatter into your default environment and the pre-commit hook, and runs
-the project once. Each step says whether it worked and what to do if not; running it again is harmless. Then
-commit and push everything.
-
-The hook needs `pre-commit`, a Python tool. The script finds it, or installs it with `pip` if Python is there; on
-a computer without Python it installs a plain git hook that runs JuliaFormatter instead. On another computer,
-after cloning: `julia final_project/setup_project.jl` again.
+The main finding is that more rigid portfolio mandates amplify the
+response of asset prices and expected return differentials to
+financial demand disturbances, with implications for aggregate
+investment, consumption and the distribution of consumption responses
+across households.
 
 ## How to run
 
-From the root of the repository:
+From the root of the repository, execute:
 
+```bash
+julia --project=final_project final_project/run_all.jl
 ```
-julia --project=final_project final_project/run_all.jl         # every figure and table, about a minute
+
+Alternatively, from within the `final_project/` directory, execute:
+
+```bash
+julia --project=. run_all.jl
 ```
 
-`run_all.jl` activates the environment of `final_project/` itself, so in VS Code you can also open it and run it
-with `Julia: Execute File in REPL`. It writes `output/figures/wealth.pdf`, `output/tables/equilibrium.tex`,
-`output/tables/numbers.tex` and `output/log.txt`. The write-up in `writeup/project.tex` includes these files,
-compile it with `pdflatex` after the run. Nothing in `output/` is edited by hand.
+The launch script activates the project environment, installs the
+required dependencies if necessary, and reproduces all figures
+and tables used in the write-up.
 
-## Structure
+## Environment and runtime
 
-```
-<your repository>/
-├── .pre-commit-config.yaml      the hooks that run before every commit           ┐ moved here by
-├── .JuliaFormatter.toml         settings of the formatter (Blue style, 110)      │ setup_project.jl,
-├── .vscode/                     format on save                                   │ they apply to the
-├── .github/workflows/           the check on GitHub, after every push            ┘ whole repository
-├── (your problem sets)
-└── final_project/
-    ├── README.md                what, how to run, how long, what comes out where
-    ├── setup_project.jl         the setup above
-    ├── run_all.jl               the launch file: every figure and table from scratch, every seed set here
-    ├── Project.toml             what the project uses, with version bounds
-    ├── Manifest.toml            every package with its exact version, written by Pkg, committed
-    ├── src/                     functions only, nothing runs on include
-    │   ├── model.jl             parameters, grids, the income process
-    │   ├── household.jl         the endogenous grid method
-    │   ├── aggregation.jl       the lottery, the policy chain, the stationary distribution
-    │   ├── simulation.jl        the Monte Carlo panel, with the seed as an argument
-    │   ├── equilibrium.jl       one wrapper for Huggett and Aiyagari
-    │   └── figures.jl           writes the figures and the .tex tables
-    ├── output/                  written by run_all.jl, never edited
+The project was developed and tested using Julia 1.13.4.
+
+The package dependencies and their versions are recorded in
+`Project.toml` and `Manifest.toml`.
+
+A complete execution takes approximately 8 minutes on my
+computer, excluding initial package installation and precompilation.
+Runtime may vary depending on hardware and available memory.
+The dynamic grid refinement exercise is the most computationally
+demanding component of the project.
+
+## Project structure
+
+    final_project/
+    ├── README.md
+    ├── Project.toml
+    ├── Manifest.toml
+    ├── run_all.jl
+    ├── setup_project.jl
+    ├── src/
+    │   ├── model.jl
+    │   ├── household.jl
+    │   ├── aggregation.jl
+    │   ├── equilibrium.jl
+    │   ├── perturbation.jl
+    │   ├── reiter.jl
+    │   ├── diagnostics.jl
+    │   ├── experiments.jl
+    │   └── figures.jl
+    ├── output/
     │   ├── figures/
-    │   └── tables/
-    ├── writeup/
-    │   └── project.tex          five to eight pages, \input and \includegraphics from output/
-    └── formatting_demo/         a badly formatted file, to see what JuliaFormatter does (delete it later)
-```
+    │   ├── tables/
+    │   └── log.txt
+    └── writeup/
+        ├── project.tex
+        └── project.pdf
 
-## Formatting, and the pre-commit hook
+The model and numerical methods are implemented in `src/`.
+The file `run_all.jl` executes the stationary and dynamic equilibrium
+computations, numerical validation exercises, and generation of
+figures and tables.
 
-The code is formatted with `JuliaFormatter` (settings in `.JuliaFormatter.toml`), and a git hook runs it before
-every commit so that nobody has to think about it. `setup_project.jl` installed the formatter and the hook. From
-now on `git commit` runs the hooks first. A hook that changed a file stops the commit and leaves the file
-formatted: `git add` it and commit again. Commits from GitHub Desktop or VS Code run the hooks too. In VS Code,
-the settings in `.vscode/` format on save with the Julia extension, so the hook rarely has anything left to do.
-To see the formatter at work, `formatting_demo/README.md`.
+## Output and numerical validation
 
-## The check on GitHub
+All results are generated automatically and saved in `output/`.
 
-After every push that changes the project, GitHub runs `run_all.jl` from scratch on a clean machine, with the
-packages and the Julia version of `Manifest.toml` (`.github/workflows/`). That is all it checks: does the
-project reproduce on a computer that is not yours? The result is the tick or the cross next to your commit, and
-the Actions tab of your repository shows the details. A red cross means `run_all.jl` stopped with an error
-there: open the run, read the error, fix it. The first run takes several minutes (Plots compiles), later runs
-reuse a cache. Each run keeps the reproduced `output/` for download (Artifacts). Formatting and the
-write-up are your own business: the hook formats on every commit, `pdflatex` you run yourself.
+- `output/figures/`: household policies, stationary wealth
+  distribution, marginal propensities to consume, Euler equation
+  errors, aggregate impulse responses and consumption responses
+  by initial wealth quintile.
+
+- `output/tables/`: calibration, stationary equilibrium statistics,
+  household heterogeneity and numerical accuracy diagnostics.
+
+- `output/log.txt`: confirmation of successful completion, total
+  runtime and Julia version.
+
+The numerical validation exercises include:
+
+- Stationary equilibrium and household feasibility checks.
+- Comparison with the standard Aiyagari limiting case.
+- Euler equation errors over the full asset grid and the region
+  containing at least 99% of stationary households.
+- Grid and convergence tolerance sensitivity.
+- Computational efficiency diagnostics.
+- Consistency between the stationary equilibrium and Reiter's
+  dynamic equilibrium system.
+- Klein solution and local determinacy checks.
+- Aggregate equilibrium residuals along the impulse response paths.
+- Sensitivity to the finite-difference step and dynamic grid refinement.
+- Nonlinear residual and feasibility checks of the first-order
+  approximation.
 
 ## Reproducibility
 
-- **Environment:** `Project.toml` says what the project uses, `Manifest.toml` records every package with its exact
-  version and the Julia version. Pkg writes both; commit both. Add a package with `] activate final_project`,
-  then `] add Name`.
-- **Seeds:** every random number comes from a generator created from a seed in `run_all.jl` (`SEEDS`), passed as
-  an argument. Simulated numbers are reported with their standard error across seeds.
-- **One command:** `julia --project=final_project final_project/run_all.jl` produces every file the write-up
-  includes. The check on GitHub runs exactly that on a clean machine after every push.
+All numerical computations are deterministic. 
 
-## Checklist before you submit
+All figures and tables are generated by `run_all.jl`.
+The LaTeX write-up imports the corresponding files directly
+from the `output/` directory.
 
-- [ ] the check on GitHub is green for your last commit
-- [ ] `Manifest.toml` is committed
-- [ ] `writeup/project.pdf` is in the repository, compiled from the current `output/`, no retyped numbers
-- [ ] this README says what, how to run, how long, and what comes out where
-- [ ] the note on AI use below is filled in
+After executing the launch script, compile `writeup/project.tex`
+to reproduce the PDF.
 
 ## AI use
 
-Which tools, for what. The rule of the syllabus applies: you must be able to explain every line.
+AI was used to assist with the development and debugging of Julia code. 
+All final outputs, implementations, and interpretations were thoroughly reviewed and verified.

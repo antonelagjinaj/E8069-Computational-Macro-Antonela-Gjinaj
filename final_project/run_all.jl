@@ -1,81 +1,80 @@
-# run_all.jl: every figure and table of the write-up, from scratch, into output/. About a minute, most of it
-# compilation on the first run.
-#
-#     julia --project=. run_all.jl
-#
-# Writes output/figures/wealth.pdf, output/tables/equilibrium.tex, output/tables/numbers.tex, output/log.txt.
-# Every seed of the project is set here.
+# run_all.jl: every figure and table of the write-up, from scratch, into output/.
 
 using Pkg: Pkg
-Pkg.activate(@__DIR__)                          # the environment of this repository: Project and Manifest
-Pkg.instantiate()                               # installs what is missing, the exact versions of the Manifest
+Pkg.activate(@__DIR__)
+Pkg.instantiate()
+ENV["GKSwstype"] = "100"                 # write figures without opening windows
+using LinearAlgebra, SparseArrays, Statistics, Printf, Plots
 
-ENV["GKSwstype"] = "100"                        # Plots writes files without opening a window
-using LinearAlgebra
-using Printf
-using Random
-using SparseArrays
-using Statistics
-using Plots
+for name in (
+    "model",
+    "household",
+    "aggregation",
+    "equilibrium",
+    "perturbation",
+    "reiter",
+    "diagnostics",
+    "figures",
+    "experiments",
+)
+    include(joinpath(@__DIR__, "src", name * ".jl"))
+end
 
-include("src/model.jl")
-include("src/household.jl")
-include("src/aggregation.jl")
-include("src/simulation.jl")
-include("src/equilibrium.jl")
-include("src/figures.jl")
+using Plots.PlotMeasures: mm
+default(;
+    left_margin=10mm,
+    right_margin=5mm,
+    bottom_margin=8mm,
+    top_margin=5mm,
+    guidefontsize=9,
+    tickfontsize=8,
+    titlefontsize=11,
+    legendfontsize=8,
+)
 
 const OUT = joinpath(@__DIR__, "output")
-const SEEDS = 0:4            # the seeds of the Monte Carlo check: five runs, the standard error across them
-const N_SIM, T_SIM = 10_000, 500   # households and periods per simulation
 
 function main()
     t_start = time()
-    par, mpar = EconomicParameters(), NumericalParameters()
-    report = String[]
+    mkpath(joinpath(OUT, "figures"))
+    mkpath(joinpath(OUT, "tables"))
+    rm(joinpath(OUT, "log.txt"); force=true) # avoid a stale completion message
+    par = EconomicParameters()
+    mpar = NumericalParameters(; crit_pol=1e-12, crit_dist=1e-13)
+    T_irf = 60                         # annual observations, impact included
+    shock_Z, shock_m = 0.01, 0.01       # 1% log-TFP; 1 pp mandate (local linear responses)
 
-    # 1. The Aiyagari equilibrium: bisection on r between 0 and the complete markets rate 1/β - 1
-    eco = aiyagari_economy(par, mpar)
-    r_cm = 1 / par.β - 1
-    r_star, agg, steps = stationary_equilibrium(eco, par, mpar, 0.0, r_cm - 1e-4)
-    K_star = agg.A
-    push!(
-        report, @sprintf("Aiyagari: r* = %.3f percent after %d steps, K* = %.3f", 100 * r_star, steps, K_star)
+    println("\n1. STATIONARY ECONOMY AND HOUSEHOLD HETEROGENEITY")
+    calibration_table(par, mpar, OUT)
+    base = solve_baseline(par, mpar, OUT)
+    econ = stationary_economics(base, par, mpar, OUT)
+
+    println("\n2. STATIONARY NUMERICAL ACCURACY")
+    rows = stationary_checks(base.r, base.agg, base.ss, par, mpar, base.gri)
+    report_checks(rows, OUT, "stationary_checks")
+    numbers = econ.numbers
+    append!(numbers, aiyagari_validation(base, par, mpar, OUT))
+    ee = euler_validation(base, par, OUT)
+    append!(numbers, ee.numbers)
+    sensitivity_validation(base, par, mpar, ee.a99, OUT)
+    refined = solve_refined(base, par, mpar, OUT)
+    append!(numbers, refined.nums)
+
+    println("\n3. AGGREGATE AND DISTRIBUTIONAL DYNAMICS AND VALIDATION")
+    append!(numbers, run_dynamics(base, refined, econ, par, mpar, T_irf, shock_Z, shock_m, OUT))
+
+    # All results are deterministic. No Monte Carlo seeds are required.
+    push!(numbers, ("ShockTFP", 100*shock_Z, "%.2f"), ("ShockMandate", 100*shock_m, "%.2f"))
+    runtime = time()-t_start
+    push!(numbers, ("TotalRuntime", runtime, "%.1f"))
+    numbers_file(numbers, table_path(OUT, "numbers"))
+    report = @sprintf(
+        "All baseline checks completed.\nTotal runtime (excluding environment setup): %.1f s\nJulia %s\n",
+        runtime,
+        VERSION
     )
-
-    # 2. The Monte Carlo check at r*: the simulated mean against Young's, with its standard error across seeds
-    A_sim, se_sim, _ = mean_assets_by_simulation(agg.G, eco.gri, N_SIM, T_SIM, SEEDS)
-    n_seeds = length(SEEDS)
-    push!(report, @sprintf("simulation at r*: mean %.3f, s.e. over %d seeds %.3f", A_sim, n_seeds, se_sim))
-
-    # 3. The figure and the tables of the write-up
-    wealth_figure(agg.lam, eco.gri, joinpath(OUT, "figures", "wealth.pdf"))
-    K_cm = eco.demand(r_cm)
-    rows = [
-        ("Interest rate \$r^*\$ (percent)", 100 * r_star, "%.2f"),
-        ("Capital \$K^*\$", K_star, "%.2f"),
-        ("Capital to output \$K^* / Y^*\$", K_star / output(K_star, par, eco.gri), "%.2f"),
-        ("Wage \$w^*\$", eco.wage(r_star), "%.3f"),
-        ("Share of households at the borrowing limit", sum(agg.lam[1, :]), "%.3f"),
-        ("Capital under complete markets", K_cm, "%.2f"),
-        ("Simulated mean assets at \$r^*\$ (\$N = 10{,}000\$, \$5\$ seeds)", A_sim, "%.3f"),
-        ("Standard error across seeds", se_sim, "%.3f"),
-    ]
-    equilibrium_table(rows, joinpath(OUT, "tables", "equilibrium.tex"))
-    numbers_file(
-        [
-            ("rstar", 100 * r_star, "%.2f"),
-            ("Kstar", K_star, "%.2f"),
-            ("Kcm", K_cm, "%.2f"),
-            ("Kgain", 100 * (K_star / K_cm - 1), "%.0f"),
-            ("bisectionsteps", steps, "%d"),
-        ],
-        joinpath(OUT, "tables", "numbers.tex"),
-    )
-
-    push!(report, @sprintf("run_all.jl finished in %.1f s, Julia %s", time() - t_start, VERSION))
-    write(joinpath(OUT, "log.txt"), join(report, "\n") * "\n")
-    println(join(report, "\n"))
+    write(joinpath(OUT, "log.txt"), report)
+    println(report)
     return nothing
 end
 

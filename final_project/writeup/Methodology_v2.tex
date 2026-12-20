@@ -1,0 +1,141 @@
+\section{Methodology}
+
+In this project, I work on two main methods: EGM for the household policies and Reiter for aggregate dynamics.
+
+\paragraph{Endogenous Grid Method}
+Given the household optimisation problem and budget constraint, through EGM I obtain the consumption and saving policy functions given current assets and labour efficiency. The methodology applied here is in line with standard EGM, since households in this economy only invest in one instrument, namely the fund. Therefore, the household optimisation problem is one-dimentional in regard to its choice variables.\\
+
+In the discretisation procedure, I opt for seven income states ($N_z = 7$) using Rouwenhorst, $200$ quadratically-spaced asset grid points ($N_a=200$) to guarantee higher accuracy at lower levels of wealth and close to zero since the borrowing constraint may bind, and minimum and maximum assets of zero and $100$, respectively.\\
+
+The solution procedure follows \cite{Aiyagari1994}. In particular, in the \textit{inner loop}, given a candidate common stationary net return $r$, I
+
+\begin{enumerate}
+    \item Compute the implied stationary prices and quantities
+    $(\bar R,\bar K,\bar w,\bar q,\bar A^d,\bar B,\bar T)$.
+
+    \item Apply EGM:
+    \begin{enumerate}
+        \item Initialise the consumption policy on the exogenous
+        grid. In the very first iteration, I initialise it according to
+        $c^{(0)}(a_i,z_m)=r a_i+\bar y^d z_m,$ where  $\bar y^d=\bar w-\bar T$ denotes disposable income per unit of labour efficiency.
+
+        \item Given the consumption policy at a given iteration $j$, I
+        fix future assets $a'_\ell$ on the exogenous asset grid
+        and invert the Euler equation:
+        \[
+        \tilde c^{(j+1)}(a'_\ell,z_m)=
+        \left[
+        \beta\bar R\sum_{n=1}^{N_z}
+        \pi_{mn}c^{(j)}(a'_\ell,z_n)^{-\gamma}
+        \right]^{-1/\gamma}.
+        \]
+
+        \item I back out current asset from the household budget constraint (endogenous grid):
+        \[
+        \tilde a^{(j+1)}(a'_\ell,z_m)=
+        \frac{\tilde c^{(j+1)}(a'_\ell,z_m)
+        +a'_\ell-\bar y^d z_m}{\bar R}.
+        \]
+
+        \item For each income state $z_m$, I use linear interpolation of assets and consumption pairs $(\tilde a^{(j+1)},\tilde c^{(j+1)})$ onto the original asset grid. This allows me to obtain the updated consumption policy $c^{(j+1)}(a_i,z_m)$.
+
+        \item I check the boundary conditions. In particular, it is important that the borrowing constraint binds for current assets below the lowest endogenous grid point, $\underbar{a}_1$, and that the numerical upper bound coincides with the highest grid point $a_{max}.$
+    
+        \item I check that the consumption policy converges, i.e., for iteration $j$, $\max_{i,m}
+        \left|
+        c^{(j+1)}(a_i,z_m)-c^{(j)}(a_i,z_m)
+        \right|<\varepsilon_{\mathrm{pol}}.$
+
+        \item I obtain the optimal savings policy from the
+        budget constraint:
+        \[
+        g(a_i,z_m)=\bar R a_i+\bar y^d z_m-c(a_i,z_m).
+        \]
+    \end{enumerate}
+
+    \item Having obtained the optimal savings policy, I retrieve the
+    transition matrix over individual states using
+    \cite{Young2010}'s method and compute the invariant
+    distribution $\lambda$, as detailed in the paragraph below. Aggregate household asset supply
+    is then given by
+    \[
+    A^s(r)=\sum_{i=1}^{N_a}\sum_{m=1}^{N_z}
+    a_i\lambda_{im},
+    \]
+\end{enumerate}
+where $\lambda_{im}=\Pr(a=a_i,z=z_m).$ Lastly, in the \textit{outer loop}, I use bisection
+to find the stationary interest rate $r^*$ that clears the
+asset market, i.e.
+\[
+A^s(r^*)-A^d(r^*)=0,
+\qquad
+A^d(r)=\frac{\bar K(r)}{\bar\omega}.
+\]
+
+
+
+\paragraph{Young's method}
+Young's method allows me to allocate household's probability mass across neighbouring grid points, where weights are constructed in such a way that the lottery preserves, in expectation, the household's savings choice. Using the income transition probabilities and the lottery waights, I can easily obtain the joint transition matrix, $Q_g.$ As such, through $Q_g$ I know how households move through states in each period and through $\lambda$ what is the fraction of households that occupies a given state at a given $t.$ As a starting point, I assign equl probability mass to each state. Then, iterating $\lambda^{(j+1)}=Q_g^\top\lambda^{(j)}$ until convergence I can isolate the distribution of households acorss $(a_i,z_m)$ that remains constant over time, given the candidate interest rate from the loop above (i.e., $\lambda = Q_g^\top\lambda$). Hence, while individual households can move across states, the aggregate distribution is stationary.
+
+
+
+\paragraph{Aggregate dynamics: Reiter and Klein}
+Having obtained the individual household consumption and saving decisions and the stationary distribution, I turn to Reiter and Klein's approaches in order to investigate the effect of aggregate fluctuations in the economy arising from TFP and mandate shocks.\\
+
+The aggregate state vector is $s_t=(K_t,\log Z_t,m_t,\tilde{\lambda}_t),$ where $K_t$ and $\lambda_t$ are endogenous and are determined by past investment and saving decisions, and income transitions, respectively\footnote{\footnotesize $\tilde{\lambda}_t$ contains $N_aN_z-1=1399$
+independent distribution coordinates. Since the total
+population mass equals one, I eliminate the last coordinate,
+which can be recovered as a function of the remaining ones.}. $\log Z_t$ and $m_t$ are exogenous states which follow an exogenous stochastic process. Conversely, $Q_t$ and $q_t$ are jump variables and are determined by the current asset market conditions. Together with consumption, these constitute teh vector of control variables, $v_t = (c_t, Q_t, q_t).$ Therefore, $x_t = (s_t,v_t)$. All the other variable of the system can be directly recovered through equilibrium conditions. As such, I have a total of $1,402$ states and $1,402$ controls.\\
+
+The time-dependent EGM and Young's method are carried out in a similar fashion to what delineated in the paragraph above, with the main difference being that now all relevant equations are expressed as residuals. In fact, the dynamic equilibrium conditions must satisfy
+\[
+\mathbb{E}_t \mathbf{F}(x_{t+1},x_t)=0.
+\]
+On the grid, the rows of $\mathbf{F}$ come in four blocks. That is,
+\begin{enumerate}
+    \item \textbf{Young's step forward:}  the
+    cross-sectional distribution evolves according to $\lambda_{t+1}-Q_{g_t}^{\top}\lambda_t=0.$
+
+    \item \textbf{Aggregate equilibrium conditions:}
+    in this economy, household invest in both physical capital and government bonds through the intermediary. Therefore, three blocks are important, namely capital accumulation, intermediary's balance sheet and its portfolio mandate:
+\[
+K_{t+1}- K_t\left(1+(Q_t-1)/\eta\right) =0, 
+\qquad
+A_t-Q_t K_{t+1} -q_t\bar B =0,
+\qquad
+\omega_t-\bar\omega-m_t-\kappa(R^K_{t+1}-R^B_{t+1})=0
+\]
+  
+    \item \textbf{Exogenous shock processes:} the residuals
+    associated with the TFP and mandate variables are
+    \[
+    \log Z_{t+1}-\rho_Z\log Z_t =0, \qquad m_{t+1}-\rho_m m_t=0.
+    \]
+
+    \item \textbf{EGM step backward:} household consumption policy in $t$ must be consistent with the Euler equation given
+    tomorrow's consumption policy and current and future
+    prices. 
+\end{enumerate}
+
+Next, I linearise around the stationary equilibrium $\bar x$, such that
+$F(\bar x,\bar x)=0$. The linear rational expectations system is
+\[
+A\mathbb{E}_t[\Delta x_{t+1}]=B\Delta x_t,
+\]
+where $\Delta x_t=x_t-\bar x$ represents deviations from the stationary
+equilibrium, $A = (\partial F/\partial x_{t+1})\big|_{\bar{x}}$,
+and $B = -(\partial F/\partial x_t)\big|_{\bar{x}}$, where the Jacobian matrices are computed numerically using central
+finite differences. Finally, following \cite{Klein2000}, I solve the resulting linear rational expectations system using the ordered generalised Schur decomposition, where I specify
+\[
+\Delta v_t=G\Delta s_t,
+\qquad
+\Delta s_{t+1}=H\Delta s_t+
+B_\varepsilon\varepsilon_{t+1}.
+\]
+Here, $G$ describes how the control variables respond to
+the current states, whereas $H$ governs the evolution of
+the state variables. Then, I compute the
+impulse responses to a TFP and a mandate shock by perturbing
+the corresponding exogenous state around the stationary
+equilibrium and iterating the linear solution forward.
+

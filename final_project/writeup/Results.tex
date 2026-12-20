@@ -1,0 +1,193 @@
+\section{Results}
+The stationary equilibrium solution from EGM and Young's method is one in which the net return is \(r^*=\rstar\%\), aggregate capital is \(\bar K=\Kstar\), and aggregate household wealth is \(\bar A=\Astar\), where the difference is due to the presence of government debt and the mandate share. Consumption and next-period assets are increasing in current assets and labour efficiency\footnote{\footnotesize To save space, I do not report the consumption and saving policy plots in the writeup. The figure can nonetheless be accessed from the output/ folder.}. Low-income household have a consistently lower consumption profile and since their savings policy lies below the 45-degree line, they also dissave for any given current asset. The household wealth distribution is right-skewed, as reported in Figure~\ref{fig:wealth}, with \ZeroMass\% of households holding zero assets and \ConstrainedMass\% having a binding borrowing constraint. As highlighted by the Lorenz curve, there is substantial wealth inequality in the stationary equilibrium of this economy, which exhibits a Gini coefficient of \Gini\ .\\
+In Table~\ref{tab:res_quintiles} I report some summary statistics by wealth quintile. The richest quintile owns \RichWealthShare\% of aggregate assets, with a substantially lower average MPC out of current resources (\RichMPC\%) comapred with the average MPC of \PoorMPC\% for the poorest quintile. I also compute a population- and a wealth-weighted MPC\footnote{\footnotesize The former is computed as $\mathrm{MPC}=\sum_{i,m}\lambda_{im}\mathrm{MPC}_{im},$ whereas the latter as $\mathrm{MPC}^{a}=\sum_{i,m}\frac{a_i\lambda_{im}}{\bar A}\mathrm{MPC}_{im}.$}, with the latter being particularly important in this economy. Indeed, as can be also inferred from the budget constraint, changes in the rate of return of the fund affect household resources in proportion to their asset holdings. The population-weighted MPC is \AverageMPC, whereas the wealth-weighted MPC is \WealthMPC. Hence, fluctuations in fund returns have a weaker direct effect on aggregate 
+consumption than equally distributed changes in household 
+resources of the same aggregate magnitude.
+
+
+\begin{figure}[H]
+    \centering
+        \caption{Household wealth distribution and Lorenz Curve}
+    \includegraphics[width=0.75\linewidth]{../output/figures/wealth.pdf}
+    \label{fig:wealth}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \caption{Stationary household characteristics by wealth quintile.}
+    \label{tab:res_quintiles}
+    \small
+    \resizebox{0.75\linewidth}{!}{\input{../output/tables/wealth_quintiles.tex}}
+\end{table}
+
+
+\paragraph{Aggregate fluctuations}
+In Figure~\ref{fig:res_tfp_mandate}, I compare responses to a positive \(\ShockTFP\%\) log-TFP shock and a \(\ShockMandate\) pp mandate shock across four portfolio flexibility regimes, namely \(\kappa=0,1,10\) and the perfectly elastic limit. All responses are first-order approximations around the same stationary equilibrium. Focusing on panel $b$ of Figure~\ref{fig:res_tfp_mandate}, a positive mandate shock increases the desired share of the fund's portfolio invested in physical capital. For $\kappa=0$, the intermediary accomodates the entire mandate change, independently of differences in expected returns between capital and bonds. As a consequence, the price of capital jumps on impact, whereas the bond price falls substantially. This occurs without any initial change in productivity of stock of capital, so the financial demand channel seems to have important consequences, both on impact and in the medium term, especially in the bond market. As such, this divergence in asset prices generates a negative expected return wedge. For higer values of $\kappa$, which governs the responsiveness of portfolio allocation to the expected return differencial, the fund reduces its capital share (relative to the madate), and asset prices exhibit less extreme movements. The mandate shock also has heterogenous effect on the real economy, depending on $\kappa$: demand-driven asset valuations stimulate investment and generate persistent, hump-shaped output responses. As for the response to a TFP shock in panel $a$, portfolio restrictions affect the transmission of fundamental shocks by limiting the intermediary's ability to respond to changes in relative expected returns. A stricter mandates induce larger movements in bond prices and expected return differentials. Hence, the model seems to suggest that the elasticity of asset demand matters for the propagation of financial demand and aggregate productivity shocks.
+
+\begin{figure}[H]
+    \centering
+        \caption{Impulse response functions to a positive TFP (panel $a$) and mandate (panel $b$) shock. }
+    \begin{minipage}[t]{0.49\linewidth}
+        \centering
+        \textbf{(a) TFP shock}\par\smallskip
+        \includegraphics[width=\linewidth]{../output/figures/irf_tfp.pdf}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.49\linewidth}
+        \centering
+        \textbf{(b) Mandate shock}\par\smallskip
+        \includegraphics[width=\linewidth]{../output/figures/irf_mandate.pdf}
+    \end{minipage}
+    \label{fig:res_tfp_mandate}
+    \begin{minipage}{\textwidth}
+\footnotesize
+\textit{Notes:} The figure reports IRF to a TFP and mandate shock. The fund return denotes 
+the realised gross return on household fund holdings ($R_t^F$), 
+the capital share denotes the actual fraction of the fund's 
+portfolio invested in physical capital ($\omega_t$), and the 
+return wedge denotes the expected return differential between 
+capital and government bonds 
+($\mathbb{E}_t[R^K_{t+1}-R^B_{t+1}]$). These three variables 
+are expressed in pp deviations from their 
+stationary values. All other responses are expressed as 
+percentage deviations from the stationary equilibrium, 
+except for changes in taxes, which are expressed as a 
+percentage of stationary output.
+\end{minipage}
+\end{figure}
+
+
+\paragraph{Distributional implications}
+In Figure~\ref{fig:res_quintile_comparison}, I follow the five \textit{initial} wealth quintiles over time, allowing households to transition across asset and income states. Following a TFP shock, consumption initially rises most for poorer households, which the on-impact and medium-term effect being weaker for higher portolio flexibility. Conversely, consumption falls on-impact at every wealth quintile in response to a mandate shock. The consumption response of wealthier households recovers much more quickly, and they benefit more from higher portfolio rigidity.
+
+\begin{figure}[H]
+    \centering
+        \caption{Consumption responses at initial wealth quintiles to a TFP (panel $a$) and mandate (panel $b$) shock.}
+    \begin{minipage}[t]{0.49\linewidth}
+        \centering
+        \textbf{(a) TFP shock}\par\smallskip
+        \includegraphics[width=\linewidth]{../output/figures/quintile_tfp.pdf}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.49\linewidth}
+        \centering
+        \textbf{(b) Mandate shock}\par\smallskip
+        \includegraphics[width=\linewidth]{../output/figures/quintile_mandate.pdf}
+    \end{minipage}
+    \label{fig:res_quintile_comparison}
+        \begin{minipage}{\textwidth}
+\footnotesize
+\textit{Notes:} The figures report consumption IRFs to a TFP 
+and a mandate shock by wealth quintile, for alternative 
+degrees of portfolio flexibility ($\kappa=0,1,10,\infty$). 
+Households are assigned to quintiles according to their 
+asset holdings in the stationary equilibrium. The 
+same initial groups of households are followed over time.
+\end{minipage}
+\end{figure}
+
+
+
+\subsection{Numerical Accuracy}
+I set the convergence tolerances for the consumption policy and the invariant distribution to \(10^{-12}\) and \(10^{-13}\), respectively, and the relative asset market-clearing tolerance to \(10^{-9}\). All additional checks on household optimality and feasibility, probability mass, transition matrices, market clearing and aggregate accounting for this economy are carried out using thresholds ranging from \(10^{-8}\) to \(10^{-12}\). All tolerance levels are satisfied\footnote{\footnotesize I do not report the table to save space. If interested, please refer to \textit{tables/stationary\_checks.tex}.}. Letting \(\bar\omega\to1\), government debt and taxes approach zero, and the economy converges to the standard Aiyagari stationary equilibrium (regardless of mandate flexibility, $\kappa$).
+
+\paragraph{Euler equation error}
+I compute the consumption-equivalent relative error\footnote{\footnotesize That is, $e(a,z_m)=1-
+\left[\beta\bar R\sum_n\pi_{mn}c(g(a,z_m),z_n)^{-\gamma}\right]^{-1/\gamma}/c(a,z_m).$} to measure the relative discrepancy between consumption and that implied by the Euler equation. I evaluate its absolute value at the original grid and on a subset that contains at least $99\%$ of stationary households, in order to check accuracy in the economically most relevant region, without having the maximum error being contaminated by the wealthies households. In fact, in the original, full grid, the largest error is located near the upper asset bound, at \(a=\EulerPeakAssets\) in the highest income state, where very few households are located. In the 99\% window , instead, the maximum falls. OVerall, the mean absolute error remains sufficiently small in both cases and, as such, the consumption policy is accurately approximated at the original grid points.
+
+\begin{table}[H]
+    \centering
+    \caption{Euler equation errors across evaluation grids and windows.}
+    \label{tab:res_euler}
+    \small
+    \resizebox{0.75\linewidth}{!}{\input{../output/tables/euler_errors.tex}}
+\end{table}
+
+
+\paragraph{Grid and tolerance sensitivity, and computational efficiency}
+In Table~\ref{tab:res_grid}, I check whether the stationary equilibrium is sensitive to numerical choices, while keeping all economic parameters unchanged. The mean and maximum absolute Euler equation errors are evaluated over the common asset window containing at least $99\%$ of households in the baseline stationary equilibrium, while the maximum error over the full grid is reported separately. The stationary equilibrium is quite robust to alternative specifications, with interest rate, ccapital and consumption varying only marginally. Increasing the number of asset grid points substantially improves Euler equation accuracy. A finer asset grid and a higher asset upper bound also reduces the maximum Euler error over the full grid. Changing convergence tolerances yields negligible improvements in accuracy, with one caveat. With a looser distribution tolerance (meaning, relaxing the convergence threshold for the stationary distribution), the market clearing residual lies above the specified tolerance level. Overall, the results seem to suggest that the baseline is quite satisfactory in terms of trade-off between accuracy and computational efficiency (especially when compared with Table~\ref{tab:res_efficiency}). Therefore, for the purpose of this project, changing the chosen asset grid, income states, and upper bound would not provide substantial further gains.
+
+\begin{table}[H]
+    \centering
+    \caption{Sensitivity of the stationary equilibrium and Euler equation errors.}
+    \label{tab:res_grid}
+    \small
+    \resizebox{\linewidth}{!}{\input{../output/tables/grid_tolerance_sensitivity.tex}}
+\end{table}
+
+Table~\ref{tab:res_efficiency} highlights that grid refinement increases computational costs (higher time per iteration), while a tighter convergence tolerance primarily increase the number of iterations required. Overall, the baseline specification is satisfactory.
+
+\begin{table}[H]
+    \centering
+    \caption{Computational efficiency across stationary numerical experiments.}
+    \label{tab:res_efficiency}
+    \small
+    \resizebox{\linewidth}{!}{\input{../output/tables/computational_efficiency.tex}}
+\begin{minipage}{\textwidth}
+\footnotesize
+\textit{Notes:} EGM and Young times exclude transition-matrix construction. Dashes denote the failed tolerance experiment.
+\end{minipage}
+\end{table}
+
+
+
+\paragraph{Reiter and Klein}
+I now focus on the dynamic equilibrium solved using Reiter and Klein and verify that the stationary equilibrium is consistent with the dynamic one.
+
+Table~\ref{tab:res_klein} underlines that the Blanchard-Kahn condition is satisfied, since we need as many stable roots as the number of predetrmined states. I also verify that the Schur state block is nonsingular, thereby satisfying the rank condition. Moreover, the largest root is consistently below unity. Lastly, the linear solution resiual is small and, as a consequence, the $G$ and $H$ matrices satisfy the linearsed equilibrium conditions. Overall, therefore, the conditions for local determinacy of the linear rational expectations solution are indeed satisfeid.
+
+
+\begin{table}[H]
+    \centering
+    \caption{Klein solution and stability diagnostics.}
+    \label{tab:res_klein}
+    \small
+    \resizebox{0.75\linewidth}{!}{\input{../output/tables/klein_validation.tex}}
+\begin{minipage}{\textwidth}
+\footnotesize
+\textit{Notes:} The baseline specification uses \(N_a=200\), \(N_z=7\), \(a_{\max}=100\) and a finite-difference step of \(h=10^{-5}\). Linear err. is the relative linear solution residual.
+\end{minipage}
+\end{table}
+
+
+
+\paragraph{Validation of aggregate and distributional IRFs}
+I also verify that the aggregate IRFs obtained through Reiter and Klein are consistent with the economic equilibrium conditions. In particular, I check that goods market clearing, the intermediary's balance sheet and the capital accumulation equation hold to first order, and that the marginal distribution of labour efficiency remains invariant.\footnote{\footnotesize For space reasons, I do not report the table in the write up. If interested, this can be accessed through \textit{tables/aggregate\_irf\_checks.tex}.}. I also check the sensititity of the aggregate IRFs to asset grid refinement and changes in the finite-difference step\footnote{\footnotesize For space reasons, I do not report the table in the write up. If interested, this can be accessed through \textit{tables/dynamic\_grid\_refinement.tex}, and \textit{tables/finite\_difference\_sensitivity.tex}.}. Overall, both the aggregate and distributional IRFs\footnote{\footnotesize With regard to the distributional IRFs, I carried out some checks that ultimately I decided to not include in this project. Overall, though, the results from this additional validity check were quite satisfactory.} are consistent with the equilibrium conditions and robust to alternative specifications.
+
+
+
+
+\paragraph{Accuracy of the first-order approximation}
+So far, I have focused on the numerical accuracy of 
+the linear solution, while I now briefly check how well this solution 
+approximates the nonlinear equilibrium conditions. As such, 
+I substitute the impulse responses into the nonlinear residual system and compute the maximum absolute residual across equations and over the transition path. I let $\kappa=0$ here and study the residuals under alternative shock magnitudes. As shown in Table~\ref{tab:res_nonlinear}, the residuals increase 
+with the size of the shock, particularly in the case of the 
+mandate disturbance, with the largest error occurring in the household block. In Table~\ref{tab:res_feasibility}, I make use of the consumption policy predicted by the linear solution and check whether the implies consumption decision from EGM is consistent with the household optimisation. In addition, I verify the nonlinear goods-market residual and check whether the 
+approximated distribution contains negative probability mass 
+or whether the saving policies violate the borrowing constraint 
+or the numerical upper asset bound. Unfortunately but perhaps to be expected, household optimality and feasibility deteriorate for larger shocks. and this is an important limitation of this project (and the chosen method). Therefore, the IRFs are mostly interesting from a qualitative perspective in understanding the transmission mechanists, rather than providing precise magnitude, especially for larger shocks.
+
+\begin{table}[H]
+    \centering
+    \caption{Nonlinear residuals along the first-order paths, rigid mandate.}
+    \label{tab:res_nonlinear}
+    \small
+    \resizebox{0.75\linewidth}{!}{\input{../output/tables/nonlinear_residuals.tex}}
+    \begin{minipage}{\textwidth}
+\footnotesize
+\textit{Notes:} Shock size: percent of log TFP or pp of the target capital share. Raw max F is the maximum absolute nonlinear residual; Net max F subtracts the stationary residual before taking the maximum. Distribution, Households and Aggregate are maxima of the net residuals within the respective blocks.
+\end{minipage}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Nonlinear household and distribution feasibility diagnostics.}
+    \label{tab:res_feasibility}
+    \small
+    \resizebox{0.75\linewidth}{!}{\input{../output/tables/nonlinear_feasibility.tex}}
+        \begin{minipage}{\textwidth}
+\footnotesize
+\textit{Notes:} Shock size: percent of log TFP or pp of target capital share. Negative mass is 100 times the absolute sum of negative probability entries. Saving violations are in asset units; EGM residuals are in consumption units.
+\end{minipage}
+\end{table}

@@ -1,3 +1,3 @@
-Aiyagari: r* = 2.534 percent after 16 steps, K* = 7.575
-simulation at r*: mean 7.577, s.e. over 5 seeds 0.033
-run_all.jl finished in 13.3 s, Julia 1.13.4
+All baseline checks completed.
+Total runtime (excluding environment setup): 469.4 s
+Julia 1.13.4
