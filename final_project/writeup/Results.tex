@@ -24,7 +24,10 @@ resources of the same aggregate magnitude.
 \paragraph{Aggregate fluctuations}
 In Figure~\ref{fig:res_tfp_mandate}, I compare responses to a positive \(\ShockTFP\%\) log-TFP shock and a \(\ShockMandate\) pp mandate shock across four portfolio flexibility regimes, namely \(\kappa=0,1,10\) and the perfectly elastic limit. All responses are first-order approximations around the same stationary equilibrium. Focusing on panel $b$ of Figure~\ref{fig:res_tfp_mandate}, a positive mandate shock increases the desired share of the fund's portfolio invested in physical capital. For $\kappa=0$, the intermediary accomodates the entire mandate change, independently of differences in expected returns between capital and bonds. As a consequence, the price of capital jumps on impact, whereas the bond price falls substantially. This occurs without any initial change in productivity of stock of capital, so the financial demand channel seems to have important consequences, both on impact and in the medium term, especially in the bond market. As such, this divergence in asset prices generates a negative expected return wedge. For higer values of $\kappa$, which governs the responsiveness of portfolio allocation to the expected return differencial, the fund reduces its capital share (relative to the madate), and asset prices exhibit less extreme movements. The mandate shock also has heterogenous effect on the real economy, depending on $\kappa$: demand-driven asset valuations stimulate investment and generate persistent, hump-shaped output responses. As for the response to a TFP shock in panel $a$, portfolio restrictions affect the transmission of fundamental shocks by limiting the intermediary's ability to respond to changes in relative expected returns. A stricter mandates induce larger movements in bond prices and expected return differentials. Hence, the model seems to suggest that the elasticity of asset demand matters for the propagation of financial demand and aggregate productivity shocks.
 
-\begin{figure}[H]
+\paragraph{Distributional implications}
+In Figure~\ref{fig:res_quintile_comparison}, I follow the five \textit{initial} wealth quintiles over time, allowing households to transition across asset and income states. Following a TFP shock, consumption initially rises most for poorer households, which the on-impact and medium-term effect being weaker for higher portolio flexibility. Conversely, consumption falls on-impact at every wealth quintile in response to a mandate shock. The consumption response of wealthier households recovers much more quickly, and they benefit more from higher portfolio rigidity.
+
+\begin{figure}[h]
     \centering
         \caption{Impulse response functions to a positive TFP (panel $a$) and mandate (panel $b$) shock. }
     \begin{minipage}[t]{0.49\linewidth}
@@ -57,10 +60,7 @@ percentage of stationary output.
 \end{figure}
 
 
-\paragraph{Distributional implications}
-In Figure~\ref{fig:res_quintile_comparison}, I follow the five \textit{initial} wealth quintiles over time, allowing households to transition across asset and income states. Following a TFP shock, consumption initially rises most for poorer households, which the on-impact and medium-term effect being weaker for higher portolio flexibility. Conversely, consumption falls on-impact at every wealth quintile in response to a mandate shock. The consumption response of wealthier households recovers much more quickly, and they benefit more from higher portfolio rigidity.
-
-\begin{figure}[H]
+\begin{figure}[h]
     \centering
         \caption{Consumption responses at initial wealth quintiles to a TFP (panel $a$) and mandate (panel $b$) shock.}
     \begin{minipage}[t]{0.49\linewidth}
@@ -95,7 +95,7 @@ I set the convergence tolerances for the consumption policy and the invariant di
 I compute the consumption-equivalent relative error\footnote{\footnotesize That is, $e(a,z_m)=1-
 \left[\beta\bar R\sum_n\pi_{mn}c(g(a,z_m),z_n)^{-\gamma}\right]^{-1/\gamma}/c(a,z_m).$} to measure the relative discrepancy between consumption and that implied by the Euler equation. I evaluate its absolute value at the original grid and on a subset that contains at least $99\%$ of stationary households, in order to check accuracy in the economically most relevant region, without having the maximum error being contaminated by the wealthies households. In fact, in the original, full grid, the largest error is located near the upper asset bound, at \(a=\EulerPeakAssets\) in the highest income state, where very few households are located. In the 99\% window , instead, the maximum falls. OVerall, the mean absolute error remains sufficiently small in both cases and, as such, the consumption policy is accurately approximated at the original grid points.
 
-\begin{table}[H]
+\begin{table}[h]
     \centering
     \caption{Euler equation errors across evaluation grids and windows.}
     \label{tab:res_euler}

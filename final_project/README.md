@@ -45,7 +45,11 @@ and tables used in the write-up.
 
 ## Environment and runtime
 
-The project was developed and tested using Julia 1.13.4.
+The project was developed and tested using Julia 1.13.4. The original `Manifest.toml`, provided with the course template,
+was generated using Julia 1.10.4. Although this version difference may generate a compatibility warning during environment activation, the project has been successfully executed using Julia 1.13.4.
+
+Reproducibility was verified by executing the complete launch
+script from a separate local copy of the repository.
 
 The package dependencies and their versions are recorded in
 `Project.toml` and `Manifest.toml`.

@@ -4,186 +4,130 @@ The economy consists of a unit mass of infinitely lived households, competitive 
 \subsection{Households}\label{subsec:households}
 
 Household $i\in[0,1]$ maximises expected discounted utility
-\begin{equation}
+\begin{equation*}
     \max_{\{c_{i,t},a_{i,t}\}_{t\geq0}}
     \mathbb E_0\sum_{t=0}^{\infty}\beta^t u(c_{i,t}),
     \qquad u(c)=\frac{c^{1-\gamma}-1}{1-\gamma},
     \label{eq:household_utility}
-\end{equation}
+\end{equation*}
 where $\beta\in(0,1)$ and $\gamma>0$. Households supply labour inelastically and differ in their labour efficiency. Individual labour income is by $w_t z_{i,t}$, where $w_t$
-denotes the wage per efficiency unit of labour. Idiosyncratic labour-income risk is uninsured, giving rise to precautionary savings and endogenous heterogeneity in financial wealth. Idiosyncratic productivity follows
-\begin{equation}
-    e_{i,t+1}=\rho_z e_{i,t}+\sigma_z\epsilon_{i,t+1},
-    \qquad \epsilon_{i,t+1}\sim\mathcal N(0,1),
-    \qquad |\rho_z|<1,
-    \label{eq:income_process}
-\end{equation}
-Labour efficiency is normalised as
-\begin{equation}
-    z_{i,t}=\frac{\exp(e_{i,t})}{\mathbb E[\exp(e_{i,t})]}
-    =\exp\left(e_{i,t}-\frac{\sigma_z^2}{2(1-\rho_z^2)}\right),
-    \qquad L_t=\int_0^1 z_{i,t}\,di=1,
-    \label{eq:normalised_productivity}
-\end{equation}
-The cross-sectional distribution of idiosyncratic labour efficiency is assumed to remain constant over time, although individual households can transition between productivity states.
-
-Households cannot directly trade capital or bonds. Their only saving instrument is a claim on the intermediary, paying a common realised gross return $R_t^F$. The budget constraint is
-\begin{equation}
+denotes the wage per efficiency unit of labour. This gives rise to precautionary savings and endogenous heterogeneity in financial wealth. 
+The cross-sectional distribution of idiosyncratic labour efficiency is assumed to remain constant over time, although individual households can transition between productivity states. Households invest directly into the fund and, as a consequence, their investment choice is one-dimentional. From their savings and investment decisions, the households get a gross return $R_t^F$. The budget constraint is 
+\begin{equation*}
     c_{i,t}+a_{i,t}=R_t^F a_{i,t-1}+w_tz_{i,t}
         +\Pi_{i,t}-T_{i,t},\qquad a_{i,t}\geq0,\quad c_{i,t}>0,
     \label{eq:household_budget}
-\end{equation}
-where $w_t$ is the wage per efficiency unit, $\Pi_{i,t}$ is the household's share of capital-installation surplus, and $T_{i,t}$ is its tax payment.
-
-Following the proportional income-incidence convention of \cite{AuclertEtAl2021SSJ}, I assume that both installation surplus and taxes are allocated in proportion to individual labour efficiency:
-\begin{equation}
-    \Pi_{i,t}=z_{i,t}\Pi_t,\qquad T_{i,t}=z_{i,t}T_t,
-    \qquad y_t^d\equiv w_t+\Pi_t-T_t.
-    \label{eq:incidence}
-\end{equation}
-This convention preserves the relative distribution of disposable nonfinancial income, $z_{i,t}y_t^d$, for $y_t^d>0$, separating income exposure from exposure through inherited wealth. It does not imply identical consumption responses.
-
-Let $\mu_t$ denote the joint distribution of inherited fund claims and current labour efficiency, and $\mathcal S_t=(K_t,Z_t,m_t,\mu_t)$ the aggregate state. For individual states $(a,z)=(a_{i,t-1},z_{i,t})$, cash on hand is $x=R^F(\mathcal S)a+z y^d(\mathcal S)$. The recursive problem is
-\begin{equation}
-    V(a,z;\mathcal S)=\max_{0\leq a'<x}
-    \left\{u(x-a')+\beta\mathbb E[V(a',z';\mathcal S')\mid z,\mathcal S]\right\}.
+\end{equation*}
+where $\Pi_{i,t}$ is the household's share of capital-installation surplus, and $T_{i,t}$ is its tax payment. For simplicity, I assume that thy are allocated in proportion to individual labour efficiency. Idiosyncratic labour efficiency follows a log-AR(1) process. Denoting by $\lambda_t$ the joint cross-sectional distribution of 
+households over inherited assets and current labour efficiency, 
+and $\mathcal{S}_t=(K_t,\log Z_t,m_t,\lambda_t)$ the aggregate 
+state, and knowing that cash-on-hand is $ \mathcal{X}(a,z;\mathcal{S})=R^F(\mathcal{S})a+y^d(\mathcal{S})z,$\footnote{\footnotesize Here, $y_t^d=w_t+\Pi_t-T_t$ denotes disposable income per unit 
+of labour efficiency.} the recursive optimisation problem is given by the Bellman equation
+\begin{equation*}
+    V(a,z;\mathcal{S})=
+    \max_{0\leq a'<\mathcal{X}}
+    \left\{
+    u(\mathcal{X}-a')
+    +\beta\mathbb{E}
+    \left[V(a',z';\mathcal{S}')\mid z,\mathcal{S}\right]
+    \right\}.
     \label{eq:household_bellman}
-\end{equation}
-The optimal consumption and saving policies are denoted by $g^c$ and $g^a$. The Euler equation and complementary slackness conditions are
-\begin{equation}
-    c_{i,t}^{-\gamma}=\beta\mathbb E_t[R_{t+1}^F c_{i,t+1}^{-\gamma}]+\lambda_{i,t},
-    \qquad \lambda_{i,t}\geq0,\quad \lambda_{i,t}a_{i,t}=0.
+\end{equation*}
+
+The resulting optimal consumption and saving policies are denoted 
+by $c(a,z;\mathcal{S})$ and $g(a,z;\mathcal{S})$, respectively.
+Denoting by $\xi_{i,t}$ the multiplier, the Euler equation and complementary slackness conditions are as follows
+\begin{equation*}
+    c_{i,t}^{-\gamma}
+    =\beta\mathbb{E}_t
+    \left[R_{t+1}^F c_{i,t+1}^{-\gamma}\right]
+    +\xi_{i,t},
+    \qquad
+    \xi_{i,t}\geq0,\quad
+    \xi_{i,t}a_{i,t}=0.
     \label{eq:household_euler}
-\end{equation}
-The Euler equation prices the fund claim, not its underlying assets separately.
+\end{equation*}
+
 
 \subsection{Production, investment and capital}\label{subsec:production}
-
-Competitive final-good producers rent capital from the intermediary and hire labour. With $L_t=1$, profit maximisation implies
-\begin{equation}
+The competitive final-good producers rent capital from the intermediary and hire labour. With $L_t=1$, profit maximisation implies
+\begin{equation*}
     Y_t=Z_tK_t^\alpha,\qquad
     r_t^k=\alpha Z_tK_t^{\alpha-1},\qquad w_t=(1-\alpha)Z_tK_t^\alpha.
     \label{eq:production}
-\end{equation}
-Constant returns to scale imply zero final-good producer profits. Capital evolves according to
-\begin{equation}
+\end{equation*}
+Capital evolves according to
+\begin{equation*}
     K_{t+1}=(1-\delta)K_t+I_t,\qquad
     \Phi_t=\frac{\eta K_t}{2}\left(\frac{I_t}{K_t}-\delta\right)^2,
     \quad \eta>0,
     \label{eq:capital_accumulation}
-\end{equation}
-where $I_t$ is newly installed capital and $\Phi_t$ is capital adjustment costs. A separate competitive installation sector transforms final goods into installed capital, sold to the intermediary at price $Q_t$. Taking $Q_t$ and predetermined installation capacity $K_t$ as given, it solves
-\begin{equation}
+\end{equation*}
+where $I_t$ is newly installed capital and $\Phi_t$ is capital adjustment costs. A separate competitive installation sector transforms final goods into installed capital, which is sold to the intermediary at price $Q_t$. Taking $Q_t$ and predetermined installation capacity $K_t$ as given, it solves
+\begin{equation*}
     \Pi_t=\max_{I_t\geq0}\{Q_tI_t-I_t-\Phi_t\}
     \quad\Longrightarrow\quad Q_t=1+\eta\left(\frac{I_t}{K_t}-\delta\right)
     \label{eq:capital_supply}
-\end{equation}
-for interior investment. Net installation surplus is thus
-\begin{equation}
-    \Pi_t=(Q_t-1)I_t-\Phi_t.
-    \label{eq:capital_profits}
-\end{equation}
-Surplus may be positive or negative (the sector has no entry or exit margin). The steady-state price elasticity of gross investment is $1/(\eta\delta)$. Without adjustment costs, $Q_t=1$ for interior investment; convex costs thus allow financial demand to affect valuations as well as investment.
+\end{equation*}
+for interior investment. Net installation surplus is thus $\Pi_t=(Q_t-1)I_t-\Phi_t.$
 
 \subsection{Financial intermediary and portfolio mandate}\label{subsec:financial_intermediation}
 
-The intermediary pools household savings $A_t=\int_0^1 a_{i,t}\,di$ and holds physical capital and real, default-free one-period government bonds. It has no separate net worth or retained earnings. Each bond pays one unit of the final good at maturity. The gross asset returns are
-\begin{equation}
+The intermediary pools household savings and holds physical capital and real, default-free one-period government bonds. It has no separate net worth or retained earnings. Each bond pays one unit of the final good at maturity. The gross asset returns are
+\begin{equation*}
     R^K_{t+1}=\frac{r^k_{t+1}+(1-\delta)Q_{t+1}}{Q_t},
     \qquad R^B_{t+1}=\frac{1}{q_t},
     \label{eq:asset_returns}
-\end{equation}
-where $q_t$ is the bond issue price. The intermediary passes through its entire portfolio payoff:
-\begin{equation}
-    R^F_{t+1}=\omega_t R^K_{t+1}+(1-\omega_t)R^B_{t+1},
-    \label{eq:fund_return_forward}
-\end{equation}
-where $\omega_t$ is the market-value share of capital. Its portfolio mandate is
-\begin{equation}
-    \omega_t=\bar\omega+\kappa\mathbb E_t[R^K_{t+1}-R^B_{t+1}]+m_t,
-    \qquad \kappa\geq0,\quad 0<\bar\omega<1.
-    \label{eq:mandate}
-\end{equation}
-For $\kappa=0$, the fund follows $\bar\omega+m_t$; larger $\kappa$ permits stronger return-driven rebalancing. As $\kappa\to\infty$, bounded shares imply $\mathbb E_t R^K_{t+1}=R^B_{t+1}$, an expected-return-equalisation benchmark rather than general stochastic no-arbitrage. The shock $m_t$ shifts the desired capital share, not total household saving.
-
-No separate capital-pricing Euler equation is imposed: households choose fund claims only, and the installation sector sells newly produced capital immediately. Imposing capital pricing at the blended fund return would eliminate the return wedge to first order around an equal-return steady state and hence undermine the mandate mechanism.
+\end{equation*}
+where $q_t$ is the bond issue price. The fund return and portfolio mandate are
+\begin{equation*}
+    R^F_{t+1}=\omega_t R^K_{t+1}+(1-\omega_t)R^B_{t+1}, \qquad \omega_t=\bar\omega+\kappa\mathbb E_t[R^K_{t+1}-R^B_{t+1}]+m_t,
+\end{equation*}
+respectively. Here, $\kappa\geq0$, and $0<\bar\omega<1.$ Higher values of $\kappa$ allow higher return-driven rebalancing for the intermediary. As $\kappa\to\infty$, bounded shares instead imply that expected returns equalise.
+The shock $m_t$ shifts the desired capital share. The mandate shock can also be thought of as intermediaries wanting to move away from certian assets (e.g., a specific government bond).
 
 \subsection{Government, market clearing and equilibrium}\label{subsec:equilibrium}
 
-The government rolls over a fixed face value of debt $\bar B>0$ each period, with no government purchases. Its budget constraint is
-\begin{equation}
-    T_t=(1-q_t)\bar B.
-    \label{eq:government_budget}
-\end{equation}
-A lower bond price reduces issuance revenues and increases the tax required to service outstanding debt. Taxes are allocated according to \eqref{eq:incidence}.
+The government rolls over a fixed face value of debt each period. Here, I assume that there are no government purchases and, as such, the government budget constraint is $ T_t=(1-q_t)\bar B.$
 
-Both asset markets clear:
-\begin{equation}
+Both asset markets must clear:
+\begin{equation*}
     Q_tK_{t+1}=\omega_tA_t,\qquad q_t\bar B=(1-\omega_t)A_t.
     \label{eq:asset_market_clearing}
-\end{equation}
-Their sum gives $A_t=Q_tK_{t+1}+q_t\bar B$. Combining this balance sheet with \eqref{eq:asset_returns}--\eqref{eq:fund_return_forward}, the realised fund return can equivalently be written as
+\end{equation*}
+Summing the two market-clearing conditions yields the
+intermediary's balance sheet: $A_t=Q_tK_{t+1}+q_t\bar B$. The realised fund return can equivalently be written as
 \begin{equation}
     R_t^F=\frac{[r_t^k+(1-\delta)Q_t]K_t+\bar B}{A_{t-1}},
-    \qquad A_{t-1}=\int a\,d\mu_t(a,z).
+    \qquad A_{t-1}=\int a\,d\lambda_t(a,z).
     \label{eq:fund_return}
 \end{equation}
-Thus current capital revaluations affect the payoff on inherited fund claims, whereas the current bond price affects the return on newly issued bonds and current taxes, not the payoff on maturing bonds.
 
-Aggregate saving and consumption are $A_t=\int g^a(a,z;\mathcal S_t)\,d\mu_t$ and $C_t=\int g^c(a,z;\mathcal S_t)\,d\mu_t$. Given the finite-state income transition probabilities $P(z,z')$, the distribution evolves according to
-\begin{equation}
-    \mu_{t+1}(D)=\int\sum_{z'}P(z,z')\,
-    \mathbf 1\{(g^a(a,z;\mathcal S_t),z')\in D\}\,d\mu_t(a,z)
-    \label{eq:distribution_law}
-\end{equation}
-for any measurable set $D$. Aggregating household budgets and substituting the fund balance sheet, government budget, production and installation surplus gives the goods-market condition
-\begin{equation}
-    Y_t=C_t+I_t+\Phi_t.
-    \label{eq:resource_constraint}
-\end{equation}
-This condition follows from the remaining equilibrium equations; rebating installation surplus is essential to the accounting.
 
-The two aggregate disturbances follow independent AR(1) processes:
-\begin{equation}
-    \log Z_t=\rho_Z\log Z_{t-1}+\varepsilon_t^Z,
-    \qquad m_t=\rho_m m_{t-1}+\varepsilon_t^m,
-    \qquad |\rho_Z|,|\rho_m|<1.
-    \label{eq:aggregate_shocks}
-\end{equation}
-An equilibrium consists of household policies, distributions, prices and aggregate quantities satisfying household and producer optimality, the portfolio mandate, government budget, asset-market clearing and the distribution law, with consistent expectations. The local analysis assumes positive prices, positive disposable nonfinancial income and interior portfolio shares and investment.
+Aggregate saving and consumption are $A_t=\int g(a,z;\mathcal{S}_t)\,d\lambda_t(a,z),$ and $C_t=\int c(a,z;\mathcal{S}_t)\,d\lambda_t(a,z)$. Aggregating household budgets and substituting the fund balance sheet, government budget, production and installation surplus gives the goods-market condition $Y_t=C_t+I_t+\Phi_t.$
 
 \subsection{Stationary equilibrium and calibration}\label{subsec:steady_state_model}
+To isolate the role of portfolio flexibility in the transmission
+of aggregate shocks, I construct a stationary equilibrium in
+which the returns on physical capital and government bonds are
+equal. I normalise stationary productivity to $\bar Z=1$ and
+set the stationary mandate disturbance to $\bar m=0$.
+Capital accumulation and the investment supply condition imply $\bar I=\delta\bar K$, $\bar Q=1$, $\bar\Phi=\bar\Pi=0.$ Moreover, given the zero return wedge, the stationary portfolio share coincides with the target share, so that $\bar R^K=\bar R^B=\bar R^F=\bar R,$ and $\omega=\bar\omega.$
 
-To compare financial regimes from the same initial conditions, I construct a stationary equilibrium with a zero return wedge. With $\bar Z=1$ and $\bar m=0$, stationarity implies
-\[
-    \bar I=\delta\bar K,\qquad \bar Q=1,\qquad \bar\Phi=\bar\Pi=0,
-    \qquad \bar R^K=\bar R^B=\bar R^F\equiv\bar R.
-\]
 For a candidate common gross return $\bar R=1+r$, the aggregate equations give
-\begin{align}
-    \bar K&=\left(\frac{\alpha}{\bar R-1+\delta}\right)^{1/(1-\alpha)},&
-    \bar q&=\bar R^{-1},& \bar A&=\frac{\bar K}{\bar\omega},
-    \label{eq:ss_capital_assets}\\
-    \bar B&=\frac{(1-\bar\omega)\bar A}{\bar q},&
-    \bar T&=(1-\bar q)\bar B,& \bar C&=\bar K^\alpha-\delta\bar K.
-    \label{eq:ss_debt_consumption}
-\end{align}
-I fix $\beta$ and $\bar\omega$, solve for the market-clearing return, and calibrate debt accordingly. Debt is then fixed in all dynamic experiments. Since the wedge and adjustment costs vanish in the constructed steady state, changing $\kappa$ or $\eta$ leaves it unchanged.
+\[
+\bar K=\left(\frac{\alpha}{\bar R-1+\delta}\right)^{1/(1-\alpha)}, \quad
+\bar q=\bar R^{-1}, \quad \bar A=\frac{\bar K}{\bar\omega}, \quad
+\bar B=\frac{(1-\bar\omega)\bar A}{\bar q}, \quad
+\bar T=(1-\bar q)\bar B, \quad
+\bar C=\bar K^\alpha-\delta\bar K
+\]
 
+\paragraph{calibration}
+The model is calibrated at an annual frequency and calibrated values are reported in Table~\ref{tab:calibration}. Most of the values are calibrated according to the literature and what observed during the course. The target capital share $\bar\omega$ follows \cite{GabaixKoijen2021}. The adjustment cost parameter, $\eta$, is calibrated thorugh the implied price elasticity of gross investment. Porfolio flexibility, $\kappa$, is not calibrated to one unique value. Rather, I compare four regimes, $\kappa\in\{0,1,10,\infty\}$, to allow for scenarios ranging from a fully rigit portfolio mandate to a perfectly flexible one.
 \begin{table}[htbp]
     \centering
-    \caption{Annual calibration}\label{tab:calibration}
-    \begin{tabular}{clc@{\qquad}clc}
-        \hline
-        Parameter & Interpretation & Value & Parameter & Interpretation & Value\\
-        \hline
-        $\alpha$ & Capital share & 0.36 & $\bar\omega$ & Target capital share & 0.80\\
-        $\delta$ & Depreciation & 0.10 & $\eta$ & Adjustment costs & 2\\
-        $\gamma$ & Risk aversion & 2 & $\rho_Z$ & TFP persistence & 0.90\\
-        $\beta$ & Discount factor & 0.96 & $\rho_m$ & Mandate persistence & 0.96\\
-        $\rho_z$ & Income persistence & 0.90 & $\kappa$ & Mandate flexibility & Varies\\
-        $\sigma_z$ & Income innovation s.d. & 0.20 & & &\\
-        \hline
-    \end{tabular}
+    \caption{Annual calibration}
+    \label{tab:calibration}
+    \input{../output/tables/calibration.tex}
 \end{table}
-Household parameters follow the course benchmark \cite{Stohler2026Session6}; $\bar\omega$ is inspired by \cite{GabaixKoijen2021}. Aggregate shock parameters and $\eta$ are illustrative ($\eta=2$ implies a gross-investment price elasticity of five). I vary $\kappa$ rather than interpret it as an estimated demand elasticity.
